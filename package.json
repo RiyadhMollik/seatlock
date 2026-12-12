@@ -1,0 +1,99 @@
+{
+  "name": "seatlock",
+  "version": "0.1.0",
+  "description": "Limit one account to N devices (default 2). New login past the limit logs out the oldest device. Groups browsers on the same machine into one device. Next.js, React, Auth.js and better-auth.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./client": {
+      "types": "./dist/client/index.d.ts",
+      "import": "./dist/client/index.js",
+      "require": "./dist/client/index.cjs"
+    },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "import": "./dist/react/index.js",
+      "require": "./dist/react/index.cjs"
+    },
+    "./next": {
+      "types": "./dist/next/index.d.ts",
+      "import": "./dist/next/index.js",
+      "require": "./dist/next/index.cjs"
+    },
+    "./authjs": {
+      "types": "./dist/authjs/index.d.ts",
+      "import": "./dist/authjs/index.js",
+      "require": "./dist/authjs/index.cjs"
+    },
+    "./better-auth": {
+      "types": "./dist/better-auth/index.d.ts",
+      "import": "./dist/better-auth/index.js",
+      "require": "./dist/better-auth/index.cjs"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "peerDependencies": {
+    "next": ">=14",
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "next": {
+      "optional": true
+    }
+  },
+  "keywords": [
+    "device-limit",
+    "concurrent-login",
+    "session",
+    "seat",
+    "account-sharing",
+    "nextjs",
+    "react",
+    "authjs",
+    "next-auth",
+    "better-auth"
+  ],
+  "author": "RiyadhMollik",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RiyadhMollik/seatlock.git"
+  },
+  "homepage": "https://github.com/RiyadhMollik/seatlock#readme",
+  "bugs": {
+    "url": "https://github.com/RiyadhMollik/seatlock/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "tsup": "^9.0.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}
